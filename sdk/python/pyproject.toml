@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nas-notify-sdk"
+version = "0.1.0"
+description = "Zero-dependency Python SDK for nas-notify (sync/async client, HMAC webhook, logging handler, task watcher)"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools]
+py-modules = ["nas_notify_sdk"]

@@ -1,0 +1,29 @@
+services:
+  nas-notify:
+    image: nas-notify:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nas-notify
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/data
+      - LOG_LEVEL=INFO
+      # 可选：固定加密主密钥，留空则首次启动自动生成并保存于 /data/.secret_key
+      # - APP_SECRET_KEY=replace-with-your-long-random-secret-key
+      # 可选：无头预设初始管理员，留空则首次打开浏览器访问 /setup 引导创建
+      # - INITIAL_ADMIN_USER=admin
+      # - INITIAL_ADMIN_PASSWORD=change-me-strong-password
+    # 可选：与其他 NAS 容器共享同一桥接网络，使其他容器可直接通过 http://nas-notify:8080 内网推送
+    # （需先执行一次: docker network create nas-notify-net）
+    # networks:
+    #   - nas-notify-net
+
+# networks:
+#   nas-notify-net:
+#     external: true

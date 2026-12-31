@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Frontend & JS SDK
+frontend/node_modules/
+frontend/dist/
+sdk/js/node_modules/
+sdk/js/dist/
+backend/static/
+
+# Data, release archives & secrets
+dist/
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+.secret_key
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

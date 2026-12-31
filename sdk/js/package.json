@@ -1,0 +1,30 @@
+{
+  "name": "nas-notify-sdk",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript/Node.js SDK for nas-notify (ESM + CJS + full types)",
+  "type": "module",
+  "main": "./dist/nas-notify-sdk.cjs",
+  "module": "./dist/nas-notify-sdk.mjs",
+  "types": "./dist/nas-notify-sdk.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/nas-notify-sdk.d.ts",
+      "import": "./dist/nas-notify-sdk.mjs",
+      "require": "./dist/nas-notify-sdk.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/sdk.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
